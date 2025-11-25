@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.20"]
+build-backend = "hatchling.build"
+
+[project]
+name = "climaiscore"
+version = "0.1.0"
+description = "A modular evaluation framework for benchmarking large language model-powered climate services."
+readme = "README.md"
+requires-python = ">=3.10"
+
+authors = [
+  { name = "Jacopo Grassi", email = "jacopo.grassi@polito.it" }
+]
+
+license = { text = "MIT" }
+
+# Dipendenze runtime
+dependencies = [
+
+]
+
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/climaiscore"]
+
+[tool.setuptools.package-data]
+
+
+[project.scripts]

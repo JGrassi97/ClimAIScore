@@ -1,0 +1,215 @@
+generator_models:
+
+  - name: "gpt-4.1"
+    model_id: "gpt-4.1"
+    max_tokens: null
+    additional_params: {}
+
+
+evaluation_models:
+
+  - name: "gpt-5-chat-latest"
+    model_id: "gpt-5-chat-latest"
+    max_tokens: null
+    additional_params: {}
+
+  - name: "gpt-5-nano"
+    model_id: "gpt-5-nano"
+    max_tokens: null
+    additional_params: {}
+
+  - name: "gpt-5-mini"
+    model_id: "gpt-5-mini"
+    max_tokens: null
+    additional_params: {}
+  
+  - name: "gemini-2.5-pro"
+    model_id: "gemini-2.5-pro"
+    max_tokens: null
+    additional_params: {}
+  
+  - name: "gemini-2.5-flash"
+    model_id: "gemini-2.5-flash"
+    max_tokens: null
+    additional_params: {}
+
+  - name: "gemini-2.5-flash-lite"
+    model_id: "gemini-2.5-flash-lite"
+    max_tokens: null
+    additional_params: {}
+
+
+  # Ollama local evaluator models
+  - name: "deepseek-r1/32b"
+    model_id: "ollama:deepseek-r1/32b"
+    max_tokens: null
+    additional_params:
+      host: "http://localhost:11434"
+
+  - name: "deepseek-r1/70b"
+    model_id: "ollama:deepseek-r1/70b"
+    max_tokens: null
+    additional_params:
+      host: "http://localhost:11434"
+
+  - name: "deepseek-r1/671b"
+    model_id: "ollama:deepseek-r1/671b"
+    max_tokens: null
+    additional_params:
+      host: "http://localhost:11434"
+
+  - name: "gemma3:4b"
+    model_id: "ollama:gemma3:4b"
+    max_tokens: null
+    additional_params:
+      temperature: 0.0
+      host: "http://localhost:11434"
+
+  - name: "gemma3:12b"
+    model_id: "ollama:gemma3:12b"
+    max_tokens: null
+    additional_params:
+      temperature: 0.0
+      host: "http://localhost:11434"
+
+  - name: "gemma3:27b"
+    model_id: "ollama:gemma3:27b"
+    max_tokens: null
+    additional_params:
+      temperature: 0.0
+      host: "http://localhost:11434"
+
+  - name: "gpt-oss:120b"
+    model_id: "ollama:gpt-oss:120b"
+    max_tokens: null
+    additional_params:
+      temperature: 0.0
+      host: "http://localhost:11434"
+
+  - name: "llama3.1/8b"
+    model_id: "ollama:llama3.1/8b"
+    max_tokens: null
+    additional_params:
+      temperature: 0.0
+      host: "http://localhost:11434"
+
+  - name: "llama3.1/70b"
+    model_id: "ollama:llama3.1/70b"
+    max_tokens: null
+    additional_params:
+      temperature: 0.0
+      host: "http://localhost:11434"
+
+  - name: "mistral-large/123b"
+    model_id: "ollama:mistral-large/123b"
+    max_tokens: null
+    additional_params:
+      temperature: 0.0
+      host: "http://localhost:11434"
+
+  - name: "mistral-nemo/12b"
+    model_id: "ollama:mistral-nemo/12b"
+    max_tokens: null
+    additional_params:
+      temperature: 0.0
+      host: "http://localhost:11434"
+
+  - name: "mistral-small3.2/24b"
+    model_id: "ollama:mistral-small3.2/24b"
+    max_tokens: null
+    additional_params:
+      temperature: 0.0
+      host: "http://localhost:11434"
+
+  - name: "mixtral:8x7b"
+    model_id: "ollama:mixtral:8x7b"
+    max_tokens: null
+    additional_params:
+      temperature: 0.0
+      host: "http://localhost:11434"
+
+  - name: "mixtral:8x22b"
+    model_id: "ollama:mixtral:8x22b"
+    max_tokens: null
+    additional_params:
+      temperature: 0.0
+      host: "http://localhost:11434"
+
+  - name: "qwen3:8b"
+    model_id: "ollama:qwen3:8b"
+    max_tokens: null
+    additional_params:
+      temperature: 0.0
+      host: "http://localhost:11434"
+
+  - name: "qwen3:32b"
+    model_id: "ollama:qwen3:32b"
+    max_tokens: null
+    additional_params:
+      temperature: 0.0
+      host: "http://localhost:11434"
+
+
+agents:
+  - name: "Plain-LLM"
+    type: "plain-llm"
+    enabled: true
+    custom_params: {}
+
+  - name: "XCLIM-AI"
+    type: "xclim-ai"
+    enabled: true
+    custom_params: {}
+
+  - name: "Climsight"
+    type: "climsight"
+    enabled: true
+    custom_params:
+      climsight_config_path: "<PATH_TO_CLIMSIGHT_CONFIG>"
+      climsight_src_path: "<PATH_TO_CLIMSIGHT_SRC>"
+      climsight_root: "<PATH_TO_CLIMSIGHT_ROOT>"
+      xclim_ai_path: "<PATH_TO_XCLIM_AI>"
+      rag_activated: true
+      verbose: false
+
+  - name: "Climsight-XCLIM"
+    type: "climsight-xclim"
+    enabled: true
+    custom_params:
+      climsight_config_path: "<PATH_TO_CLIMSIGHT_XCLIM_CONFIG>"
+      climsight_src_path: "<PATH_TO_CLIMSIGHT_SRC>"
+      climsight_root: "<PATH_TO_CLIMSIGHT_ROOT>"
+      xclim_ai_path: "<PATH_TO_XCLIM_AI>"
+      rag_activated: true
+      verbose: false
+
+
+evaluation:
+  criteria_set: "climate_services"
+  scoring_range: [1, 10]
+  include_average: true
+
+data:
+  dataset_url: "https://huggingface.co/api/datasets/CliDyn/ClimSight-GPT4.1-Mini-Climate-Assesments/parquet/default/train"
+  local_dataset_path: "<LOCAL_DATASET_PATH>"
+
+  sample_indices: [10]
+  
+  required_columns:
+    - question
+    - lat
+    - lon
+    - theme
+    - category
+
+output:
+  base_output_dir: "./outputs"
+  responses_dir: "responses"
+  scores_dir: "scores"
+  reports_dir: "reports"
+  save_intermediate: true
+  output_format: "json"
+
+langsmith:
+  enabled: true
+  api_key: "<LANGSMITH_API_KEY>"

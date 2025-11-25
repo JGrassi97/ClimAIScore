@@ -1,0 +1,123 @@
+# RESPONSES
+response_path: /Users/jacopograssi/Documents/ClimAIScore/res
+scores_path: /Users/jacopograssi/Documents/ClimAIScore/res/scores
+
+systems:
+  - Plain-LLM
+  - Climsight
+  - XCLIM-AI
+  - Climsight-XCLIM
+indexes: [
+    10, 14, 20, 25, 30, 36, 40, 42, 51, 60,
+    65, 80, 85, 94, 102, 105, 111, 121, 124, 127,
+    131, 132, 144, 145, 152, 155, 181, 187, 191, 200,
+    201, 205, 206, 210, 212, 214, 219, 236, 244,
+    249, 250, 256, 280, 282, 286, 291, 295, 299, 341,
+    343, 348, 350, 380, 382, 386, 387, 421, 432, 438,
+    463, 465, 472, 480, 482, 484, 487, 491, 492, 496,
+    522, 523, 526, 534, 536, 539, 550, 553, 554,
+    557, 562, 564, 566, 570, 571, 572, 575, 579, 580
+  ]
+  
+# FIGURES
+paths:
+  figures : /Users/jacopograssi/Documents/ClimAIScore/fig
+  figures_supplementary : /Users/jacopograssi/Documents/ClimAIScore/fig
+
+matplotlib:
+  font.family: "Times New Roman"
+  font.size: 15
+  axes.edgecolor: "black"
+  axes.linewidth: 1.0
+  xtick.direction: "out"
+  xtick.labelsize: 10
+  ytick.direction: "out"
+  ytick.labelsize: 13
+  figure.titlesize: 12
+  figure.labelsize: 11
+  legend.fontsize: 10
+  legend.frameon: false
+  lines.linewidth: 1.8
+  lines.markersize: 5
+  savefig.dpi: 300
+  savefig.bbox: "tight"
+
+
+defaults:
+  include_human: true
+
+configs:
+  - title: " "
+    name: "all-models-unfilter"
+    models: "all"
+    path_radar: "main"
+    path_outcomes: "main"
+    path_tau: "main"
+
+  - title: " "
+    name: "expert"
+    models: ["human"]
+    path_radar: "main"
+    path_outcomes: "supplementary"
+    path_tau: "supplementary"
+
+
+  # - title: "Giant models"
+  #   name: "giant-models"
+  #   models: ["gemini-2.5-pro", "gpt-5-chat-latest","deepseek-r1:671b", "human", "mistral-large:123b", "gpt-oss:120b", "mixtral:8x22b"]
+  #   path_radar: "main"
+  #   path_outcomes: "main"
+  #   path_tau: "main"
+
+  # - title: "Top-5"
+  #   name: "top5"
+  #   models: ["gemini-2.5-pro", "gpt-5","deepseek-r1:70b", "qwen3:32b", "gemma3:12b"]
+  #   path_radar: "supplementary"
+  #   path_outcomes: "supplementary"
+  #   path_tau: "supplementary"
+
+  # - title: "Small models"
+  #   name: "small-models"
+  #   models: ["gemini-2.5-flash-lite", "gpt-5-nano", "qwen3:8b", "gemma3:4b"]
+  #   path_radar: "supplementary"
+  #   path_outcomes: "supplementary"
+  #   path_tau: "supplementary"
+
+  # - title: "Medium models"
+  #   name: "medium-models"
+  #   models: ["gemini-2.5-flash", "gpt-5-mini", "deepseek-r1:32b", "gpt-oss:20b", "gemma3:12b", "llama3.1:8b", "qwen3:32b"]
+  #   path_radar: "supplementary"
+  #   path_outcomes: "supplementary"
+  #   path_tau: "supplementary"
+
+  # - title: "GPT-5"
+  #   name: "gpt-5"
+  #   models: ["gpt-5-chat-latest"]
+  #   path_radar: "main"
+  #   path_outcomes: "supplementary"
+  #   path_tau: "supplementary"
+
+  # - title: "ClimateGPT"
+  #   name: ""
+  #   models: ["climategpt-70b"]
+  #   path_radar: "main"
+  #   path_outcomes: "supplementary"
+  #   path_tau: "supplementary"
+
+  # - title: "Qwen3 (32B)"
+  #   name: ""
+  #   models: ["qwen3:32b"]
+  #   path_radar: "main"
+  #   path_outcomes: "supplementary"
+  #   path_tau: "supplementary"
+
+  # - title: "Qwen3 (235B)"
+  #   name: ""
+  #   models: ["qwen3:235b"]
+  #   path_radar: "supplementary"
+  #   path_outcomes: "supplementary"
+  #   path_tau: "supplementary"
+
+
+
+  
